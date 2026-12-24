@@ -3,8 +3,8 @@
 # ve ACIKCA VARSAYIM olarak isaretlenmis maliyet senaryolari.
 # Girdi: scores.csv (test, 03'ten) + clean.csv (Premium icin). Konsol metni Ingilizce.
 
-sc <- read.csv("scores.csv", stringsAsFactors = FALSE)
-cl <- read.csv("clean.csv",  stringsAsFactors = FALSE)
+sc <- read.csv("data/processed/scores.csv", stringsAsFactors = FALSE)
+cl <- read.csv("data/processed/clean.csv",  stringsAsFactors = FALSE)
 
 # Elde tutma degerini (veriden) hesaplamak icin Premium'u test satirlarina ekle.
 cl_k <- cl[, c("ID", "Date_next_renewal", "Premium")]
@@ -43,7 +43,7 @@ hedef_ozet <- function(oran) {
 cat("\n--- Targeting summary (logistic model, 2018 test) ---\n")
 ozet <- rbind(hedef_ozet(0.10), hedef_ozet(0.20))
 print(ozet, row.names = FALSE)
-write.csv(ozet, "targeting_summary.csv", row.names = FALSE)
+write.csv(ozet, "outputs/tables/targeting_summary.csv", row.names = FALSE)
 
 # Decile bazli lift tablosu (sunum/gorsel icin)
 decile      <- ceiling((1:N) / N * 10)
@@ -58,7 +58,7 @@ print(round(dec_lift, 2))
 pct_musteri <- (1:N) / N                      # kumulatif hedeflenen musteri pay
 pct_churn   <- cum_churn / churn_N            # kumulatif yakalanan churn pay
 
-png("gains_lift.png", width = 1000, height = 480, res = 110)
+png("outputs/figures/gains_lift.png", width = 1000, height = 480, res = 110)
 par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
 
 # (a) Cumulative gains chart
@@ -121,7 +121,7 @@ for (o in c(0.10, 0.20)) for (s in save_rates) tablolar[[paste(o, s)]] <- senary
 mal <- do.call(rbind, tablolar)
 cat("\n--- Cost scenarios (ASSUMPTIONS stated above) ---\n")
 print(mal, row.names = FALSE)
-write.csv(mal, "cost_scenarios.csv", row.names = FALSE)
+write.csv(mal, "outputs/tables/cost_scenarios.csv", row.names = FALSE)
 
 # ============================================================
 # 4) BREAK-EVEN SAVE RATE  (net = 0 icin gereken save rate)

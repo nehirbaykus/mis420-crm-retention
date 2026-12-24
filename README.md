@@ -16,8 +16,31 @@ cost analysis.
 
 The 10% tier is the most budget-efficient (highest lift and ROI in every cost
 scenario); the 20% tier saves more churners in total but only pays off when the
-campaign's real save rate is high. See [`crm_recommendation.md`](crm_recommendation.md)
-for the full CRM plan (who, when, offer, constraints, control group).
+campaign's real save rate is high. See
+[`reports/crm_recommendation.md`](reports/crm_recommendation.md) for the full CRM
+plan (who, when, offer, constraints, control group).
+
+## Repository structure
+
+```
+.
+├── README.md
+├── R/                      # analysis scripts (run in order)
+│   ├── 01_veri_temizligi.R
+│   ├── 02_segment.R
+│   ├── 03_model.R
+│   └── 04_hedefleme.R
+├── data/
+│   ├── raw/                # source data, never modified
+│   │   ├── Motor vehicle insurance data.csv
+│   │   └── Descriptive of the variables.xlsx
+│   └── processed/          # generated: clean.csv, scores.csv
+├── outputs/
+│   ├── figures/            # generated: *.png charts
+│   └── tables/             # generated: *.csv summary tables
+└── reports/
+    └── crm_recommendation.md
+```
 
 ## Method
 
@@ -58,24 +81,26 @@ A four-step R pipeline, time-based and leakage-safe:
 
 Requires R (tested on 4.6.1); the only package is `rpart`, which ships with R.
 
+Run from the repository root (all paths are relative to it):
+
 ```r
-setwd("path/to/this/repo")
-source("01_veri_temizligi.R")   # -> clean.csv
-source("02_segment.R")          # -> descriptive tables + churn_by_segment.png
-source("03_model.R")            # -> scores.csv + roc_curves.png + decision_tree.png
-source("04_hedefleme.R")        # -> gains_lift.png + cost_scenarios.csv
+setwd("path/to/this/repo")        # working directory = repo root
+source("R/01_veri_temizligi.R")   # -> data/processed/clean.csv
+source("R/02_segment.R")          # -> outputs/ tables + churn_by_segment.png
+source("R/03_model.R")            # -> data/processed/scores.csv + ROC/tree figures
+source("R/04_hedefleme.R")        # -> gains_lift.png + cost_scenarios.csv
 ```
 
 ## Outputs
 
 | File | What it is |
 |---|---|
-| `clean.csv` | Cleaned modelling sample (69,740 rows) |
-| `scores.csv` | 2018 test-set churn probabilities |
-| `churn_by_segment.png` | Churn rate by channel / payment / area / vehicle type |
-| `roc_curves.png` | ROC: logistic vs decision tree |
-| `gains_lift.png` | Cumulative gains + lift by decile |
-| `cost_scenarios.csv` | Net benefit / ROI under stated assumptions |
+| `data/processed/clean.csv` | Cleaned modelling sample (69,740 rows) |
+| `data/processed/scores.csv` | 2018 test-set churn probabilities |
+| `outputs/figures/churn_by_segment.png` | Churn rate by channel / payment / area / vehicle type |
+| `outputs/figures/roc_curves.png` | ROC: logistic vs decision tree |
+| `outputs/figures/gains_lift.png` | Cumulative gains + lift by decile |
+| `outputs/tables/cost_scenarios.csv` | Net benefit / ROI under stated assumptions |
 
 > **Note on cost figures:** campaign cost (€20/contact) and save rate are stated
 > **assumptions**, not data. The retained value (€341.7 = churners' average annual

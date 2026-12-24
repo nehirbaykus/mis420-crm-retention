@@ -6,7 +6,7 @@
 library(rpart)
 set.seed(420)   # agacin tekrarlanabilir olmasi icin
 
-df <- read.csv("clean.csv", stringsAsFactors = FALSE)
+df <- read.csv("data/processed/clean.csv", stringsAsFactors = FALSE)
 df$Date_next_renewal <- as.Date(df$Date_next_renewal)
 
 # ============================================================
@@ -94,7 +94,7 @@ roc_noktalari <- function(skor, gercek) {
 rl <- roc_noktalari(p_logit, test$churn)
 rt <- roc_noktalari(p_tree,  test$churn)
 
-png("roc_curves.png", width = 700, height = 700, res = 110)
+png("outputs/figures/roc_curves.png", width = 700, height = 700, res = 110)
 plot(rl$fpr, rl$tpr, type = "l", lwd = 2, col = "#4C72B0",
      xlab = "False positive rate", ylab = "True positive rate",
      main = "ROC curves on 2018 test set")
@@ -108,7 +108,7 @@ dev.off()
 cat("\nroc_curves.png written.\n")
 
 # Karar agaci gorseli (base plot; rpart.plot gerekmez)
-png("decision_tree.png", width = 900, height = 700, res = 110)
+png("outputs/figures/decision_tree.png", width = 900, height = 700, res = 110)
 par(mar = c(1, 1, 2, 1))
 plot(tree, uniform = TRUE, margin = 0.1, main = "Decision tree (training data)")
 text(tree, use.n = TRUE, cex = 0.7)
@@ -128,5 +128,5 @@ scores <- data.frame(
   p_tree            = round(p_tree, 4),
   row.names         = NULL
 )
-write.csv(scores, "scores.csv", row.names = FALSE)
+write.csv(scores, "data/processed/scores.csv", row.names = FALSE)
 cat("scores.csv written:", nrow(scores), "rows (2018 test set).\n")

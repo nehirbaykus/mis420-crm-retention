@@ -3,7 +3,7 @@
 # Girdi: clean.csv (01'den). Cikti: 2 betimsel tablo (CSV) + churn grafikleri (PNG).
 # Ek paket gerekmez (base R). Tum tablo/grafik metinleri Ingilizce.
 
-df <- read.csv("clean.csv", stringsAsFactors = FALSE)
+df <- read.csv("data/processed/clean.csv", stringsAsFactors = FALSE)
 df$Date_next_renewal <- as.Date(df$Date_next_renewal)
 
 cat("Satir:", nrow(df), "| Genel churn orani: %",
@@ -29,7 +29,7 @@ ozet_sayisal <- data.frame(
 )
 cat("\n--- Descriptive statistics: numeric variables ---\n")
 print(ozet_sayisal)
-write.csv(ozet_sayisal, "descriptive_numeric.csv", row.names = FALSE)
+write.csv(ozet_sayisal, "outputs/tables/descriptive_numeric.csv", row.names = FALSE)
 
 # ============================================================
 # 2) BETIMSEL TABLO - KATEGORIK DEGISKENLER (+ churn orani)
@@ -55,7 +55,7 @@ for (s in kategorik) {
 ozet_kategorik <- do.call(rbind, satirlar)
 cat("\n--- Churn rate by category ---\n")
 print(ozet_kategorik, row.names = FALSE)
-write.csv(ozet_kategorik, "descriptive_categorical.csv", row.names = FALSE)
+write.csv(ozet_kategorik, "outputs/tables/descriptive_categorical.csv", row.names = FALSE)
 
 # ============================================================
 # 3) CHURN GRAFIKLERI (kanal, bolge, arac, odeme)
@@ -75,7 +75,7 @@ churn_bar <- function(degisken, baslik) {
 }
 
 # 2x2 panelde dort grafik tek PNG.
-png("churn_by_segment.png", width = 1000, height = 800, res = 110)
+png("outputs/figures/churn_by_segment.png", width = 1000, height = 800, res = 110)
 par(mfrow = c(2, 2), mar = c(4, 4, 3, 1))
 churn_bar("channel",      "Churn by distribution channel")
 churn_bar("payment",      "Churn by payment frequency")

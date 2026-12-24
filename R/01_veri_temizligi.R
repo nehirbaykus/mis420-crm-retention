@@ -1,8 +1,8 @@
 # MIS 420 - Motor Insurance Policy Lapse (Retention)
 # 01: Veri temizligi. Girdi: ham CSV. Cikti: clean.csv
-# Ek paket gerekmez. Ham dosyayi bu script ile ayni klasore koyun.
+# Ek paket gerekmez. Calistirma dizini repo kokudur (yollar koke goredir).
 
-dosya <- "Motor vehicle insurance data.csv"   # dosya adi farkliysa degistirin
+dosya <- "data/raw/Motor vehicle insurance data.csv"   # ham veri
 veri_sonu <- as.Date("2018-12-31")            # veri araliginin son gunu
 
 # 1) Okuma ---------------------------------------------------------------
@@ -103,7 +103,7 @@ clean <- orneklem[, c("ID", "Date_next_renewal", "renewal_year", "churn", "churn
                       "N_claims_history", "R_Claims_history",
                       "vehicle_type", "area", "driver_age", "licence_years",
                       "second_driver", "vehicle_age", "Power", "fuel")]
-write.csv(clean, "clean.csv", row.names = FALSE)
+write.csv(clean, "data/processed/clean.csv", row.names = FALSE)
 cat("\nclean.csv yazildi:", nrow(clean), "satir,", ncol(clean), "sutun\n")
 
 # 9) Ilk bakis: segmentlere gore churn (%) --------------------------------
