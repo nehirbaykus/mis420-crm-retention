@@ -1,0 +1,16 @@
+"Variable","Level","N","Share_pct","Churn_pct"
+"channel","Agent",38108,54.6,20.6
+"channel","Broker",31632,45.4,26.1
+"payment","Annual",47350,67.9,20.5
+"payment","Half-yearly",22390,32.1,28.7
+"area","Rural",49874,71.5,22.2
+"area","Urban",19866,28.5,25.3
+"vehicle_type","Agricultural",583,0.8,16
+"vehicle_type","Motorbike",5419,7.8,24
+"vehicle_type","Passenger car",54953,78.8,23.1
+"vehicle_type","Van",8785,12.6,23
+"second_driver","No",61715,88.5,23.4
+"second_driver","Yes",8025,11.5,21.1
+"fuel","D",42967,61.6,23.1
+"fuel","P",25682,36.8,22.9
+"fuel","Unknown",1091,1.6,26.2
