@@ -1,0 +1,11 @@
+# Teammates' separate work — not part of this individual pipeline
+berkay kodları/
+hibrit/
+
+# Local backups / scratch
+crm project - Kopya/
+berkay_review_notu.md
+project_findings.html
+
+# Personal / Turkish-language and course handout PDFs
+*.pdf

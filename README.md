@@ -5,6 +5,9 @@ campaign **before** annual renewal — the riskiest **10%** or **20%**? This rep
 builds a leakage-safe churn model and answers that question with gains, lift and
 cost analysis.
 
+> Part of a MIS 420 group project. This repository contains my individual
+> analysis pipeline.
+
 ## Answer
 
 **Target the riskiest 10% first; expand to 20% only if a pilot proves it pays.**
